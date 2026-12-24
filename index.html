@@ -2652,6 +2652,8 @@
         }
 
         function applyRoleUI() {
+            // show the alarm-time setting as soon as the admin's role is known
+            document.getElementById('alarmTimeRow').style.display = currentRole === 'admin' ? '' : 'none';
             const signedIn = !!currentUser && !!currentRole;
             document.body.classList.toggle('ro-cheques', signedIn && !canEdit('cheques'));
             document.body.classList.toggle('ro-expenses', signedIn && !canEdit('expenses'));
